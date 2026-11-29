@@ -61,18 +61,19 @@ def total_carrinho(livros, carrinho, promo):
 
     subtotal = 0
     total_a_pagar = 0
+    quantidades = {}
+    for linha in carrinho:
+        quantidades[linha["codigo"]] = linha["quantidade"]
 
     for livro in livros:    
 
         codigo = livro["codigo"]
 
-        if codigo in carrinho:  # Verificar se o livro está no carrinho
-                                ## Se o código não existir no carrinho, passa para o livro seguinte.
+        if codigo in quantidades:  # Verificar se o livro está no carrinho
+            qtd = quantidades[codigo]  
 
-            quantidades = carrinho[codigo]  # valor associado ao código do livro no dicionário.
+            subtotal += livro["preço"] * qtd
 
-            subtotal += livro["preço"] * quantidades
-
-            total_a_pagar += preco_com_desconto(livro, promo) * quantidades
+            total_a_pagar += preco_com_desconto(livro, promo) * qtd
 
     return round(subtotal, 2), round(total_a_pagar, 2)
