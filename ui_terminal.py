@@ -71,29 +71,37 @@ def pagar(livros, carrinho, promo):
     print("Compra concluída")
 
 
+def menu_carrinho(livros, carrinho, promo):
+    while True:
+        print()
+        print("1 - Adicionar / 2 - Remover / 3 - Ver / 4 - Pagar / 5 - Voltar")
+        opcao = input("Opção: ")
+
+        if opcao == "1":
+            adicionar(livros, carrinho)
+        elif opcao == "2":
+            remover(livros, carrinho)
+        elif opcao == "3":
+            mostrar_carrinho(livros, carrinho, promo)
+        elif opcao == "4":
+            pagar(livros, carrinho, promo)
+        elif opcao == "5":
+            return
+        else:
+            print("Opção inválida")
+
+
 def menu(livros, carrinho, promo):
     while True:
         print()
-        print("1 - Consultar livros")
-        print("2 - Adicionar ao carrinho")
-        print("3 - Remover do carrinho")
-        print("4 - Ver carrinho")
-        print("5 - Pagar")
-        print("6 - Sair")
-
+        print("1 - Consultar livros / 2 - Carrinho / 3 - Sair")
         opcao = input("Opção: ")
 
         if opcao == "1":
             consultar_livros(livros)
         elif opcao == "2":
-            adicionar(livros, carrinho)
+            menu_carrinho(livros, carrinho, promo)
         elif opcao == "3":
-            remover(livros, carrinho)
-        elif opcao == "4":
-            mostrar_carrinho(livros, carrinho, promo)
-        elif opcao == "5":
-            pagar(livros, carrinho, promo)
-        elif opcao == "6":
             break
         else:
             print("Opção inválida")
