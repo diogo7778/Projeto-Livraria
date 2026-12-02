@@ -1,4 +1,4 @@
-def adicionar_ao_carrinho(carrinho, livros, codigo, qtd):
+def adicionar(carrinho, livros, codigo, qtd):
     try:
         quantidade = int(qtd)
     except:
@@ -8,35 +8,35 @@ def adicionar_ao_carrinho(carrinho, livros, codigo, qtd):
         return "Quantidade invalida"
 
     livro_encontrado = None
-    for item in livros:
-        if item["codigo"].upper() == codigo.upper():
-            livro_encontrado = item
+    for livro in livros:
+        if livro["codigo"].upper() == codigo.upper():
+            livro_encontrado = livro
             break
 
     if livro_encontrado is None:
         return "Codigo nao encontrado"
 
-    registo = None
-    for item_carrinho in carrinho:
-        if item_carrinho["codigo"] == livro_encontrado["codigo"]:
-            registo = item_carrinho
+    item_carrinho = None
+    for item in carrinho:
+        if item["codigo"] == livro_encontrado["codigo"]:
+            item_carrinho = item
             break
 
-    qtd_atual = 0 if registo is None else registo["quantidade"]
-    soma = qtd_atual + quantidade
+    qtd_atual = 0 if item_carrinho is None else item_carrinho["quantidade"]
+    novo_total = qtd_atual + quantidade
 
-    if soma > livro_encontrado["stock"]:
+    if novo_total > livro_encontrado["stock"]:
         return "Stock insuficiente"
 
-    if registo is None:
-        carrinho.append({"codigo": livro_encontrado["codigo"], "quantidade": soma})
+    if item_carrinho is None:
+        carrinho.append({"codigo": livro_encontrado["codigo"], "quantidade": novo_total})
     else:
-        registo["quantidade"] = soma
+        item_carrinho["quantidade"] = novo_total
 
     return None
 
 
-def remover_do_carrinho(carrinho, livros, cod, qtd):
+def remover(carrinho, livros, codigo, qtd):
     try:
         quantidade = int(qtd)
     except:
@@ -46,57 +46,54 @@ def remover_do_carrinho(carrinho, livros, cod, qtd):
         return "Quantidade invalida"
 
     livro_encontrado = None
-    for item in livros:
-        if item["codigo"].upper() == cod.upper():
-            livro_encontrado = item
+    for livro in livros:
+        if livro["codigo"].upper() == codigo.upper():
+            livro_encontrado = livro
             break
 
     if livro_encontrado is None:
         return "Codigo nao encontrado"
 
-    registo = None
-    for item_carrinho in carrinho:
-        if item_carrinho["codigo"] == livro_encontrado["codigo"]:
-            registo = item_carrinho
+    item_carrinho = None
+    for item in carrinho:
+        if item["codigo"] == livro_encontrado["codigo"]:
+            item_carrinho = item
             break
 
-    q_existente = 0 if registo is None else registo["quantidade"]
+    qtd_atual = 0 if item_carrinho is None else item_carrinho["quantidade"]
 
-    if q_existente == 0:
+    if qtd_atual == 0:
         return "Livro nao esta no carrinho"
 
-    if quantidade > q_existente:
+    if quantidade > qtd_atual:
         return "Quantidade a remover maior que a existente no carrinho"
 
-    if quantidade == q_existente:
-        carrinho.remove(registo)
+    if quantidade == qtd_atual:
+        carrinho.remove(item_carrinho)
     else:
-        registo["quantidade"] -= quantidade
+        item_carrinho["quantidade"] -= quantidade
 
     return None
 
 
-def preco_com_desconto(livro, promo):
-    genero_do_livro = livro["genero"].lower()
-    p_base = livro["preco"]
-    desc = promo.get(genero_do_livro, 0)
-    preco_final = p_base * (1 - desc / 100)
-
+def preco_desconto(livro, promo):
+    genero = livro["genero"].lower()
+    preco = livro["preco"]
+    desc = promo.get(genero, 0)
+    preco_final = preco * (1 - desc / 100)
     return round(preco_final, 2)
 
 
-def total_carrinho(livros, carrinho, promo):
+def total(livros, carrinho, promo):
     subtotal = 0
     total = 0
 
-    for item_carrinho in carrinho:
-        codigo_livro = item_carrinho["codigo"]
-        num_livros = item_carrinho["quantidade"]
-
-        for l in livros:
-            if l["codigo"] == codigo_livro:
-                subtotal += l["preco"] * num_livros
-                total += preco_com_desconto(l, promo) * num_livros
+    for item in carrinho:
+        for livro in livros:
+            if livro["codigo"] == item["codigo"]:
+                qtd = item["quantidade"]
+                subtotal += livro["preco"] * qtd
+                total += preco_desconto(livro, promo) * qtd
                 break
 
     return round(subtotal, 2), round(total, 2)

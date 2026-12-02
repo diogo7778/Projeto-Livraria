@@ -1,39 +1,39 @@
-from logica import filtrar_livros
-from carrinho import adicionar_ao_carrinho, remover_do_carrinho, total_carrinho
-from fatura import fatura, acabar_compra
+from logica import filtrar
+from carrinho import adicionar as add_carrinho, remover as rem_carrinho, total
+from fatura import fatura, finalizar
 
-def ler_preco(pergunta_utilizador):
-    resposta = input(pergunta_utilizador).strip()
+def ler_preco(pergunta):
+    resposta = input(pergunta).strip()
     if resposta == "":
         return None
     try:
         return float(resposta)
     except ValueError:
-        print("Preço inválido, a ignorar")
+        print("Preço inválido")
         return None
 
 
 def consultar_livros(livros):
-    genero_pesquisa = input("Género (Enter para ignorar): ")
-    autor_pesquisa = input("Autor (Enter para ignorar): ")
-    titulo_pesquisa = input("Título (Enter para ignorar): ")
-    p_min = ler_preco("Preço mínimo (Enter para ignorar): ")
-    p_max = ler_preco("Preço máximo (Enter para ignorar): ")
+    qualgenero = input("Género (ou Enter): ")
+    qualautor = input("Autor (ou Enter): ")
+    quetitulo = input("Título (ou Enter): ")
+    p_min = ler_preco("Preço mínimo (ou Enter): ")
+    p_max = ler_preco("Preço máximo (ou Enter): ")
 
-    resultados = filtrar_livros(livros, genero_pesquisa, autor_pesquisa, titulo_pesquisa, p_max, p_min)
+    resultados = filtrar(livros, qualgenero, qualautor, quetitulo, p_max, p_min)
 
     if len(resultados) == 0:
-        print("Não existem livros com essas características")
+        print("Livro nao encontrado")
         return
-
+    
     for l in resultados:
         print(l["codigo"], l["titulo"], l["genero"], l["preco"], l["stock"], sep=" | ")
 
 
 def adicionar(livros, carrinho):
-    c = input("Código do livro: ")
-    q = input("Quantidade: ")
-    msg_erro = adicionar_ao_carrinho(carrinho, livros, c, q)
+    codigo = input("Código do livro: ")
+    qtd = input("Quantidade: ")
+    msg_erro = add_carrinho(carrinho, livros, codigo, qtd)
     if msg_erro is not None:
         print(msg_erro)
     else:
@@ -41,9 +41,9 @@ def adicionar(livros, carrinho):
 
 
 def remover(livros, carrinho):
-    c = input("Código do livro: ")
-    q = input("Quantidade: ")
-    msg_erro = remover_do_carrinho(carrinho, livros, c, q)
+    codigo = input("Código do livro: ")
+    qtd = input("Quantidade: ")
+    msg_erro = rem_carrinho(carrinho, livros, codigo, qtd)
     if msg_erro is not None:
         print(msg_erro)
     else:
@@ -52,7 +52,7 @@ def remover(livros, carrinho):
 
 def mostrar_carrinho(livros, carrinho, promo):
     if len(carrinho) == 0:
-        print("O carrinho está vazio")
+        print("Sem itens no carrinho")
         return
 
     for item in carrinho:
@@ -61,19 +61,18 @@ def mostrar_carrinho(livros, carrinho, promo):
                 print(l["titulo"], item["quantidade"], l["preco"], sep=" | ")
                 break
 
-    sub, tot = total_carrinho(livros, carrinho, promo)
-    print("Subtotal:", round(sub, 2), "€")
+    sub, tot = total(livros, carrinho, promo)
+    print("Total sem desconto:", round(sub, 2), "€")
     print("Total a pagar:", round(tot, 2), "€")
 
 
 def pagar(livros, carrinho, promo):
     if len(carrinho) == 0:
-        print("O carrinho está vazio")
+        print("Sem itens no carrinho")
         return
 
     print(fatura(livros, carrinho, promo))
-    acabar_compra(livros, carrinho)
-    print("Compra concluída")
+    finalizar(livros, carrinho)
 
 
 def menu_comprar(livros, carrinho, promo):

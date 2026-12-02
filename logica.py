@@ -1,26 +1,19 @@
-def carregar_livros(f_origem):
-    lista_catalogo = []
-    ficheiro = open(f_origem, "r", encoding="utf-8")
-    todas_linhas = ficheiro.readlines()
-    ficheiro.close()
+def carregar(f_origem):
+    catalogo = []
+    file = open(f_origem, "r", encoding="utf-8")
+    linha = file.readlines()
+    file.close()
     
     indice = 1
-    while indice < len(todas_linhas):
-        elementos = todas_linhas[indice].strip().split(";")
-        um_livro = {
-            "codigo": elementos[0],
-            "titulo": elementos[1],
-            "autor": elementos[2],
-            "genero": elementos[3],
-            "preco": float(elementos[4]),
-            "stock": int(elementos[5])
-        }
-        lista_catalogo.append(um_livro)
+    while indice < len(linha):
+        elementos = linha[indice].strip().split(";")
+        cada_livro = {"codigo": elementos[0], "titulo": elementos[1], "autor": elementos[2], "genero": elementos[3], "preco": float(elementos[4]), "stock": int(elementos[5])}
+        catalogo.append(cada_livro)
         indice += 1
-    return lista_catalogo
+    return catalogo
 
 
-def filtrar_livros(livros, genero="", autor="", titulo="", preco_max=None, preco_min=None):
+def filtrar(livros, genero="", autor="", titulo="", preco_max=None, preco_min=None):
     encontrados = []
     for livro_atual in livros:
         passou = True
@@ -40,37 +33,36 @@ def filtrar_livros(livros, genero="", autor="", titulo="", preco_max=None, preco
     return encontrados
 
 
-def carregar_promocoes(f_promo):
+def carregar_promocoes(file_promo):
     tabela_descontos = {}
     try:
-        f = open(f_promo, "r", encoding="utf-8")
-        linhas_p = f.readlines()
+        f = open(file_promo, "r", encoding="utf-8")
+        linhas = f.readlines()
         f.close()
     except:
         return tabela_descontos
 
     i = 1
-    while i < len(linhas_p):
-        campos = linhas_p[i].strip().split(";")
+    while i < len(linhas):
+        campos = linhas[i].strip().split(";")
         if len(campos) == 2:
             g = campos[0].strip().lower()
             try:
-                val = float(campos[1])
-                if 0 <= val <= 100:
-                    tabela_descontos[g] = val
+                descnt = float(campos[1])
+                if 0 <= descnt <= 100:
+                    tabela_descontos[g] = descnt
             except ValueError:
-                pass
+                continue
         i += 1
     return tabela_descontos
 
 
-def guardar_livros(f_destino, livros):
+def guardar(file_destino, livros):
     try:
-        f = open(f_destino, "w", encoding="utf-8")
+        f = open(file_destino, "w", encoding="utf-8")
         f.write("codigo;titulo;autor;genero;preco;stock\n")
-        for x in livros:
-            linha_texto = f"{x['codigo']};{x['titulo']};{x['autor']};{x['genero']};{x['preco']:.2f};{x['stock']}\n"
-            f.write(linha_texto)
+        for livro in livros:
+            f.write(f"{livro['codigo']};{livro['titulo']};{livro['autor']};{livro['genero']};{livro['preco']:.2f};{livro['stock']}\n")
         f.close()
         return None
     except:
