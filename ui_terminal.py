@@ -1,21 +1,99 @@
 # Aqui fica a parte da interface em texto.
 
 from logica import filtrar_livros
+from carrinho import adicionar_ao_carrinho, remover_do_carrinho
+from fatura import fatura, acabar_compra
+from ui_carrinho import mostrar_carrinho
 
-def menu(livros):
+
+def ler_preco(pergunta):
+    texto = input(pergunta).strip()
+
+    if texto == "":  # sem valor quer dizer que não se filtra pelo preço
+        return None
+
+    try:
+        return float(texto)
+    except ValueError:
+        print("Preço inválido, não vou filtrar pelo preço")
+        return None
+
+
+def consultar_livros(livros):
+    genero = input("Género (Enter para ignorar): ")
+    autor = input("Autor (Enter para ignorar): ")
+    titulo = input("Título (Enter para ignorar): ")
+    preco_min = ler_preco("Preço mínimo (Enter para ignorar): ")
+    preco_max = ler_preco("Preço máximo (Enter para ignorar): ")
+
+    resultado = filtrar_livros(livros, genero, autor, titulo, preco_max, preco_min)
+
+    if len(resultado) == 0:
+        print("Não existem livros com essas características")
+        return
+
+    for livro in resultado:
+        print(livro["codigo"], livro["titulo"], livro["genero"],
+              livro["preço"], livro["stock"], sep=" | ")
+
+
+def adicionar(livros, carrinho):
+    codigo = input("Código do livro: ")
+    quantidade = input("Quantidade: ")
+
+    erro = adicionar_ao_carrinho(carrinho, livros, codigo, quantidade)
+
+    if erro is not None:
+        print(erro)
+    else:
+        print("Livro adicionado ao carrinho")
+
+
+def remover(livros, carrinho):
+    codigo = input("Código do livro: ")
+    quantidade = input("Quantidade: ")
+
+    erro = remover_do_carrinho(carrinho, livros, codigo, quantidade)
+
+    if erro is not None:
+        print(erro)
+    else:
+        print("Livro removido do carrinho")
+
+
+def pagar(livros, carrinho, promo):
+    if len(carrinho) == 0:
+        print("O carrinho está vazio")
+        return
+
+    print(fatura(livros, carrinho, promo))  # fatura agrupada por género
+    acabar_compra(livros, carrinho)         # desconta o stock e esvazia o carrinho
+    print("Compra concluída")
+
+
+def menu(livros, carrinho, promo):
     while True:
-        print("1 - Ver livros / 2 - Sair")
+        print()
+        print("1 - Consultar livros")
+        print("2 - Adicionar ao carrinho")
+        print("3 - Remover do carrinho")
+        print("4 - Ver carrinho")
+        print("5 - Pagar")
+        print("6 - Sair")
+
         opcao = input("Opção: ")
+
         if opcao == "1":
-            genero = input("Qual o genero que procura? ")
-            resultado = filtrar_livros(livros, genero)
-            if len(resultado) == 0:
-                print("Não existem livros com esse genero")
-            else:
-                for livro in resultado:
-                    print(livro["codigo"], livro["titulo"], livro["genero"],
-                          livro["preço"], livro["stock"], sep="|")
+            consultar_livros(livros)
         elif opcao == "2":
+            adicionar(livros, carrinho)
+        elif opcao == "3":
+            remover(livros, carrinho)
+        elif opcao == "4":
+            mostrar_carrinho(livros, carrinho, promo)
+        elif opcao == "5":
+            pagar(livros, carrinho, promo)
+        elif opcao == "6":
             break
         else:
-            print("Opcao invalida")
+            print("Opção inválida")
