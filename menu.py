@@ -1,9 +1,8 @@
-# Aqui fica a parte da interface em texto.
+# Aqui fica a interface em texto: o menu, os pedidos ao utilizador e o que aparece no ecrã.
 
 from logica import filtrar_livros
-from carrinho import adicionar_ao_carrinho, remover_do_carrinho
+from carrinho import adicionar_ao_carrinho, remover_do_carrinho, total_carrinho
 from fatura import fatura, acabar_compra
-from ui_carrinho import mostrar_carrinho
 
 
 def ler_preco(pergunta):
@@ -59,6 +58,23 @@ def remover(livros, carrinho):
         print(erro)
     else:
         print("Livro removido do carrinho")
+
+
+def mostrar_carrinho(livros, carrinho, promo):
+    if len(carrinho) == 0:
+        print("O carrinho está vazio")
+        return
+
+    # uma linha por livro: título, quantidade e preço unitário
+    for linha in carrinho:
+        for livro in livros:
+            if livro["codigo"] == linha["codigo"]:
+                print(livro["titulo"], linha["quantidade"], livro["preço"], sep=" | ")
+                break
+
+    subtotal, total = total_carrinho(livros, carrinho, promo)
+    print("Subtotal:", round(subtotal, 2), "€")
+    print("Total a pagar:", round(total, 2), "€")
 
 
 def pagar(livros, carrinho, promo):

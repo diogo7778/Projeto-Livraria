@@ -78,3 +78,43 @@ def remover_do_carrinho(carrinho, livros, codigo, quantidade):
     else:
         linha["quantidade"] -= quantidade
         return None
+
+
+def preco_com_desconto(livro, promo):   
+        
+    genero = livro["genero"].lower()    
+
+    preco = livro["preço"]              
+
+    desconto = promo.get(genero, 0)     # procura o desconto correspondente a cada livro.  
+
+    preco_final = preco * (1 - desconto / 100) 
+
+    return round(preco_final, 2)    
+
+
+# calcular o preço total de todos os livros que estão no carrinho de compras, antes e depois de aplicar os descontos.
+
+
+def total_carrinho(livros, carrinho, promo):
+
+    # Inicializar as variaveis com 0 para depois acumular
+
+    subtotal = 0
+    total_a_pagar = 0
+    quantidades = {}
+    for linha in carrinho:
+        quantidades[linha["codigo"]] = linha["quantidade"]
+
+    for livro in livros:    
+
+        codigo = livro["codigo"]
+
+        if codigo in quantidades:  # Verificar se o livro está no carrinho
+            qtd = quantidades[codigo]  
+
+            subtotal += livro["preço"] * qtd
+
+            total_a_pagar += preco_com_desconto(livro, promo) * qtd
+
+    return round(subtotal, 2), round(total_a_pagar, 2)

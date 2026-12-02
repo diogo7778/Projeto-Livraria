@@ -1,4 +1,4 @@
-from promocoes import preco_com_desconto, total_carrinho
+from carrinho import preco_com_desconto, total_carrinho
 
 def fatura(livros, carrinho, promo):
     conteudo_fatura = ""
