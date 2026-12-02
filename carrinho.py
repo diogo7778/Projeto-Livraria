@@ -1,120 +1,99 @@
-# Funcoes que tratam do carrinho de compras.
-# Devolve None quando corre bem, ou uma mensagem de erro.
-
-def adicionar_ao_carrinho(carrinho, livros, codigo, quantidade):
-    # a quantidade tem de ser um numero inteiro maior que zero
+def adicionar_ao_carrinho(carrinho, livros, cod, qtd_str):
     try:
-        quantidade = int(quantidade)
-    except (ValueError, TypeError):
+        q = int(qtd_str)
+    except:
         return "Quantidade invalida"
-    if quantidade <= 0:
+    
+    if q <= 0:
         return "Quantidade invalida"
 
-    # procurar o livro no catalogo
-    livro = None
+    alvo = None
     for item in livros:
-        if item["codigo"].upper() == codigo.upper():
-            livro = item
+        if item["codigo"].upper() == cod.upper():
+            alvo = item
             break
-    if livro is None:
+            
+    if alvo is None:
         return "Codigo nao encontrado"
 
-    # procurar o livro no carrinho (None se ainda nao la estiver)
-    linha = None
-    for item in carrinho:
-        if item["codigo"] == livro["codigo"]:
-            linha = item
+    reg = None
+    for c in carrinho:
+        if c["codigo"] == alvo["codigo"]:
+            reg = c
             break
 
-    # quantidade que vai ficar no carrinho depois de somar
-    ja_no_carrinho = 0 if linha is None else linha["quantidade"] # 0 se nao tiver, se nao pega a que já existe
-    total = ja_no_carrinho + quantidade 
-    if total > livro["stock"]:
+    qtd_atual = 0 if reg is None else reg["quantidade"]
+    soma = qtd_atual + q
+    
+    if soma > alvo["stock"]:
         return "Stock insuficiente"
 
-    # guardar: linha nova, ou somar a que ja existe
-    if linha is None:
-        carrinho.append({"codigo": livro["codigo"], "quantidade": total})
+    if reg is None:
+        carrinho.append({"codigo": alvo["codigo"], "quantidade": soma})
     else:
-        linha["quantidade"] = total
+        reg["quantidade"] = soma
 
     return None
 
-def remover_do_carrinho(carrinho, livros, codigo, quantidade):
-    # a quantidade tem de ser um numero inteiro maior que zero
+
+def remover_do_carrinho(carrinho, livros, cod, qtd_str):
     try:
-        quantidade = int(quantidade)
-    except (ValueError, TypeError):
+        q = int(qtd_str)
+    except:
         return "Quantidade invalida"
-    if quantidade <= 0:
+        
+    if q <= 0:
         return "Quantidade invalida"
 
-    # procurar o livro no catalogo
-    livro = None
+    alvo = None
     for item in livros:
-        if item["codigo"].upper() == codigo.upper():
-            livro = item
+        if item["codigo"].upper() == cod.upper():
+            alvo = item
             break
-    if livro is None:
+            
+    if alvo is None:
         return "Codigo nao encontrado"
 
-    # procurar o livro no carrinho 
-    linha = None
-    for item in carrinho:
-        if item["codigo"] == livro["codigo"]:
-            linha = item
+    reg = None
+    for c in carrinho:
+        if c["codigo"] == alvo["codigo"]:
+            reg = c
             break
 
-    qtd_existente = linha["quantidade"] if linha is not None else 0
-    if qtd_existente == 0:
+    q_existente = 0 if reg is None else reg["quantidade"]
+    if q_existente == 0:
         return "Livro nao esta no carrinho"
-
-    if quantidade > qtd_existente:
+        
+    if q > q_existente:
         return "Quantidade a remover maior que a existente no carrinho"
 
-    if quantidade == qtd_existente:
-        carrinho.remove(linha)
-        return None
+    if q == q_existente:
+        carrinho.remove(reg)
     else:
-        linha["quantidade"] -= quantidade
-        return None
-
-
-def preco_com_desconto(livro, promo):   
+        reg["quantidade"] -= q
         
-    genero = livro["genero"].lower()    
-
-    preco = livro["preço"]              
-
-    desconto = promo.get(genero, 0)     # procura o desconto correspondente a cada livro.  
-
-    preco_final = preco * (1 - desconto / 100) 
-
-    return round(preco_final, 2)    
+    return None
 
 
-# calcular o preço total de todos os livros que estão no carrinho de compras, antes e depois de aplicar os descontos.
+def preco_com_desconto(livro, promo):
+    genero_livro = livro["genero"].lower()
+    p_base = livro["preco"]
+    d = promo.get(genero_livro, 0)
+    preco_final = p_base * (1 - d / 100)
+    return round(preco_final, 2)
 
 
 def total_carrinho(livros, carrinho, promo):
-
-    # Inicializar as variaveis com 0 para depois acumular
-
     subtotal = 0
-    total_a_pagar = 0
-    quantidades = {}
-    for linha in carrinho:
-        quantidades[linha["codigo"]] = linha["quantidade"]
-
-    for livro in livros:    
-
-        codigo = livro["codigo"]
-
-        if codigo in quantidades:  # Verificar se o livro está no carrinho
-            qtd = quantidades[codigo]  
-
-            subtotal += livro["preço"] * qtd
-
-            total_a_pagar += preco_com_desconto(livro, promo) * qtd
-
-    return round(subtotal, 2), round(total_a_pagar, 2)
+    total_pagar = 0
+    
+    for c in carrinho:
+        codigo_livro = c["codigo"]
+        quantidade = c["quantidade"]
+        for l in livros:
+            if l["codigo"] == codigo_livro:
+                subtotal += l["preco"] * quantidade
+                total_pagar += preco_com_desconto(l, promo) * quantidade
+                break
+                
+    return round(subtotal, 2), round(total_pagar, 2)

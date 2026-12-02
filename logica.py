@@ -1,97 +1,77 @@
-# Funcoes que tratam dos ficheiros: livros, promocoes e o guardar do stock.
-# Regra deste ficheiro: nao imprime nada e nao pede input nenhum.
-
-def carregar_livros(nome_arquivo):
-    livros = []
-    with open(nome_arquivo, "r", encoding="utf-8") as file:
-        linhas = file.readlines()  # lista com as linhas do ficheiro
-    for i in range(1, len(linhas)):  # a linha 0 e o cabecalho
-        campos = linhas[i].strip().split(";")  # divisao dos campos
-        livro = {"codigo": campos[0], "titulo": campos[1], "autor": campos[2],
-                 "genero": campos[3], "preço": float(campos[4]), "stock": int(campos[5])}
-        livros.append(livro)
-
-    return livros
+def carregar_livros(f_origem):
+    lista_catalogo = []
+    ficheiro = open(f_origem, "r", encoding="utf-8")
+    todas_linhas = ficheiro.readlines()
+    ficheiro.close()
+    
+    indice = 1
+    while indice < len(todas_linhas):
+        elementos = todas_linhas[indice].strip().split(";")
+        um_livro = {
+            "codigo": elementos[0],
+            "titulo": elementos[1],
+            "autor": elementos[2],
+            "genero": elementos[3],
+            "preco": float(elementos[4]),
+            "stock": int(elementos[5])
+        }
+        lista_catalogo.append(um_livro)
+        indice += 1
+    return lista_catalogo
 
 
 def filtrar_livros(livros, genero="", autor="", titulo="", preco_max=None, preco_min=None):
-    resultado = []
-    for livro in livros:
-        passa = True    # assumimos que o livro passa nos filtros 
-
-        if genero != "" and genero.lower() != livro["genero"].lower():
-            passa = False
-        if autor != "" and autor.lower() not in livro["autor"].lower():
-            passa = False
-        if titulo != "" and titulo.lower() not in livro["titulo"].lower():
-            passa = False
-        if preco_max is not None and livro["preço"] > preco_max:
-            passa = False
-        if preco_min is not None and livro["preço"] < preco_min:
-            passa = False
-
-        if passa:
-            resultado.append(livro)
-    return resultado
-
-
-def carregar_promocoes(nome_ficheiro):  # Recebe o nome do ficheiro de promoções
-
-    promocoes = {}  # Criar um dicionário vazio
-
-    try:  # Tentar abrir e ler o ficheiro
-
-        with open(nome_ficheiro, "r", encoding="utf-8") as file:  
-
-            linhas = file.readlines()  
-
-    except OSError:  
-
-        return promocoes  # Dicionário vazio caso dê erro
-
-    for i in range(1, len(linhas)):  # Percorrer as linhas, ignorando o cabeçalho
-
-        campos = linhas[i].strip().split(";")  
-
-        if len(campos) != 2:  # Verificar se existem exatamente dois campos
-
-            continue  # Passar à seguinte
-
-        genero = campos[0].strip().lower()  
-
-        try:  # Tentar converter o desconto num número decimal
-
-            desconto = float(campos[1])  
-
-        except ValueError: 
-
-            continue  # Ignorar a linha e passar à seguinte
-
-        if genero != "" and 0 <= desconto <= 100:  
-
-            promocoes[genero] = desconto  # Adicionar o género e o desconto ao dicionário
-
-    return promocoes  # Devolver o dicionário com todas as promoções válidas
-
-# Verificar se existe uma promoção para o género literário e devolver o preço final com o desconto aplicado.
+    encontrados = []
+    for livro_atual in livros:
+        passou = True
+        if genero != "" and genero.lower() != livro_atual["genero"].lower():
+            passou = False
+        if autor != "" and autor.lower() not in livro_atual["autor"].lower():
+            passou = False
+        if titulo != "" and titulo.lower() not in livro_atual["titulo"].lower():
+            passou = False
+        if preco_max is not None and livro_atual["preco"] > preco_max:
+            passou = False
+        if preco_min is not None and livro_atual["preco"] < preco_min:
+            passou = False
+        
+        if passou:
+            encontrados.append(livro_atual)
+    return encontrados
 
 
-def guardar_livros(nome_ficheiro, livros):
+def carregar_promocoes(f_promo):
+    tabela_descontos = {}
+    try:
+        f = open(f_promo, "r", encoding="utf-8")
+        linhas_p = f.readlines()
+        f.close()
+    except:
+        return tabela_descontos
 
-    try:  # Tentar guardar os livros no ficheiro
+    i = 1
+    while i < len(linhas_p):
+        campos = linhas_p[i].strip().split(";")
+        if len(campos) == 2:
+            g = campos[0].strip().lower()
+            try:
+                val = float(campos[1])
+                if 0 <= val <= 100:
+                    tabela_descontos[g] = val
+            except ValueError:
+                pass
+        i += 1
+    return tabela_descontos
 
-        with open(nome_ficheiro, "w", encoding="utf-8") as file:
 
-            file.write("codigo;titulo;autor;genero;preco;stock\n")  # Escreve o cabeçalho
-
-            for livro in livros:  
-
-                linha = f"{livro['codigo']};{livro['titulo']};{livro['autor']};{livro['genero']};{livro['preço']:.2f};{livro['stock']}\n"
-
-                file.write(linha)  # Escrever os dados do livro no ficheiro
-
-        return None 
-
-    except OSError:  # Há algum erro de escrita ? 
-
-        return "Erro ao guardar o ficheiro"     # Vai aparecer o stock alterado na nova versao do ficheiro .txt
+def guardar_livros(f_destino, livros):
+    try:
+        f = open(f_destino, "w", encoding="utf-8")
+        f.write("codigo;titulo;autor;genero;preco;stock\n")
+        for x in livros:
+            linha_texto = f"{x['codigo']};{x['titulo']};{x['autor']};{x['genero']};{x['preco']:.2f};{x['stock']}\n"
+            f.write(linha_texto)
+        f.close()
+        return None
+    except:
+        return "Erro ao guardar o ficheiro"
