@@ -71,10 +71,10 @@ def pagar(livros, carrinho, promo):
     print("Compra concluída")
 
 
-def menu_carrinho(livros, carrinho, promo):
+def menu_comprar(livros, carrinho, promo):
     while True:
         print()
-        print("1 - Adicionar / 2 - Remover / 3 - Ver / 4 - Pagar / 5 - Voltar")
+        print("1 - Adicionar / 2 - Remover / 3 - Ver carrinho / 4 - Pagar / 5 - Voltar")
         opcao = input("Opção: ")
 
         if opcao == "1":
@@ -94,13 +94,13 @@ def menu_carrinho(livros, carrinho, promo):
 def menu(livros, carrinho, promo):
     while True:
         print()
-        print("1 - Consultar livros / 2 - Carrinho / 3 - Sair")
+        print("1 - Consultar livros / 2 - Comprar / 3 - Sair")
         opcao = input("Opção: ")
 
         if opcao == "1":
             consultar_livros(livros)
         elif opcao == "2":
-            menu_carrinho(livros, carrinho, promo)
+            menu_comprar(livros, carrinho, promo)
         elif opcao == "3":
             break
         else:
