@@ -14,19 +14,22 @@ def carregar_livros(nome_arquivo):
     return livros
 
 
-def filtrar_livros(livros, genero="", autor="", titulo="", preco_min=None, preco_max=None):
+def filtrar_livros(livros, genero="", autor="", titulo="", preco_max=None, preco_min=None):
     resultado = []
     for livro in livros:
-        # cada filtro vazio significa que o utilizador nao o pediu
+        passa = True    # assumimos que o livro passa nos filtros 
+
         if genero != "" and genero.lower() != livro["genero"].lower():
-            continue
+            passa = False
         if autor != "" and autor.lower() not in livro["autor"].lower():
-            continue
+            passa = False
         if titulo != "" and titulo.lower() not in livro["titulo"].lower():
-            continue
-        if preco_min is not None and livro["preço"] < preco_min:
-            continue
+            passa = False
         if preco_max is not None and livro["preço"] > preco_max:
-            continue
-        resultado.append(livro)
+            passa = False
+        if preco_min is not None and livro["preço"] < preco_min:
+            passa = False
+
+        if passa:
+            resultado.append(livro)
     return resultado
