@@ -1,5 +1,5 @@
-# Funcoes que tratam do carrinho de compras.
-# Devolve None quando corre bem, ou uma mensagem de erro.
+# Funcoes que tratam do carrinho de compras: adicionar, remover e calcular os totais.
+# As funcoes de adicionar e remover devolvem None quando corre bem, ou uma mensagem de erro.
 
 def adicionar_ao_carrinho(carrinho, livros, codigo, quantidade):
     # a quantidade tem de ser um numero inteiro maior que zero
@@ -28,7 +28,7 @@ def adicionar_ao_carrinho(carrinho, livros, codigo, quantidade):
 
     # quantidade que vai ficar no carrinho depois de somar
     ja_no_carrinho = 0 if linha is None else linha["quantidade"] # 0 se nao tiver, se nao pega a que já existe
-    total = ja_no_carrinho + quantidade 
+    total = ja_no_carrinho + quantidade
     if total > livro["stock"]:
         return "Stock insuficiente"
 
@@ -39,6 +39,7 @@ def adicionar_ao_carrinho(carrinho, livros, codigo, quantidade):
         linha["quantidade"] = total
 
     return None
+
 
 def remover_do_carrinho(carrinho, livros, codigo, quantidade):
     # a quantidade tem de ser um numero inteiro maior que zero
@@ -58,7 +59,7 @@ def remover_do_carrinho(carrinho, livros, codigo, quantidade):
     if livro is None:
         return "Codigo nao encontrado"
 
-    # procurar o livro no carrinho 
+    # procurar o livro no carrinho
     linha = None
     for item in carrinho:
         if item["codigo"] == livro["codigo"]:
@@ -78,3 +79,25 @@ def remover_do_carrinho(carrinho, livros, codigo, quantidade):
     else:
         linha["quantidade"] -= quantidade
         return None
+
+
+def preco_com_desconto(livro, promo):
+    # o desconto depende do genero do livro
+    desconto = promo.get(livro["genero"].lower(), 0)
+    return round(livro["preço"] * (1 - desconto / 100), 2)
+
+
+def total_carrinho(livros, carrinho, promo):
+    # quantidades por codigo, para so somar os livros que estao no carrinho
+    quantidades = {}
+    for linha in carrinho:
+        quantidades[linha["codigo"]] = linha["quantidade"]
+
+    subtotal = 0
+    total_a_pagar = 0
+    for livro in livros:
+        qtd = quantidades.get(livro["codigo"], 0)
+        subtotal += livro["preço"] * qtd
+        total_a_pagar += preco_com_desconto(livro, promo) * qtd
+
+    return round(subtotal, 2), round(total_a_pagar, 2)

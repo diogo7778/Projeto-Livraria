@@ -2,10 +2,9 @@
 
 import sys
 
-from logica import carregar_livros
-from promocoes import carregar_promocoes
-from stock_atualizado import guardar_livros
-from ui_terminal import menu
+from logica import carregar_livros, carregar_promocoes, guardar_livros
+from menu import menu
+
 
 def main():
     nome = sys.argv[1] if len(sys.argv) > 1 else "livros.txt"

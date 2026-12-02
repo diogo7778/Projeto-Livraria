@@ -1,4 +1,4 @@
-# Funcoes que tratam dos dados dos livros.
+# Funcoes que tratam dos ficheiros: livros.txt, promocoes.txt e o guardar do stock.
 # Regra deste ficheiro: nao imprime nada e nao pede input nenhum.
 
 def carregar_livros(nome_arquivo):
@@ -12,6 +12,46 @@ def carregar_livros(nome_arquivo):
         livros.append(livro)
 
     return livros
+
+
+def carregar_promocoes(nome_ficheiro):
+    promocoes = {}   # genero -> percentagem de desconto
+
+    try:
+        with open(nome_ficheiro, "r", encoding="utf-8") as file:
+            linhas = file.readlines()
+    except OSError:
+        return promocoes  # sem ficheiro de promocoes fica tudo sem desconto
+
+    for i in range(1, len(linhas)):  # a linha 0 e o cabecalho
+        campos = linhas[i].strip().split(";")
+        if len(campos) != 2:
+            continue  # linha estragada, passa a seguinte
+
+        genero = campos[0].strip().lower()
+        try:
+            desconto = float(campos[1])
+        except ValueError:
+            continue
+
+        if genero != "" and 0 <= desconto <= 100:
+            promocoes[genero] = desconto
+
+    return promocoes
+
+
+def guardar_livros(nome_ficheiro, livros):
+    try:
+        with open(nome_ficheiro, "w", encoding="utf-8") as file:
+            file.write("codigo;titulo;autor;genero;preco;stock\n")  # cabecalho
+            for livro in livros:
+                linha = f"{livro['codigo']};{livro['titulo']};{livro['autor']};"
+                linha += f"{livro['genero']};{livro['preço']:.2f};{livro['stock']}\n"
+                file.write(linha)
+        return None
+
+    except OSError:
+        return "Erro ao guardar o ficheiro"
 
 
 def filtrar_livros(livros, genero="", autor="", titulo="", preco_max=None, preco_min=None):
