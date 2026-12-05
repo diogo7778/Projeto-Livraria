@@ -1,76 +1,89 @@
-GRUPO: P14H  
+# README - Informações sobre o trabalho
+
+Este ficheiro tem a identificação do grupo e instruções e informações
+necessárias para os utilizadores testarem e avaliarem o trabalho.
+
+GRUPO: P14H
 
 
-Informações Gerais 
+## Informações Gerais
 
 O código tem de ser fornecido em ficheiros Python, em codificação UTF-8,
 e tem de ser executável num ambiente Unix standard (Linux, WSL ou MacOS).
 
+## Instalação
 
-Instalação
+É necessário ter o Python 3 instalado. É essencial que os ficheiros .py do programa, assim como os
+ficheiros de texto (livros.txt e promocoes.txt) estejam na mesma pasta.
+
+## Executar o programa
+
+Abrir o terminal na pasta do projeto e executar:
+python3 prog.py
+
+Por omissão, o programa usa o ficheiro livros.txt, mas também é possível passar
+outro ficheiro de texto com o mesmo formato, usando: python3 prog.py outro_ficheiro.txt
+
+## Funcionalidades base
+
+Implementadas (totalmente):
+- Leitura dos dados (catálogo de livros e promoções);
+- Consulta e filtragem de livros de acordo com o input do user;
+- Adição e consulta do carrinho;
+- Aplicação de descontos;
+- Pagamento e emissão de fatura;
+- Gravação de stock ao finalizar; 
+- Interface no terminal. 
+
+Tratamento de erros:
+  O programa é capaz de lidar com erros relativos ao input do utilizador e problemas nos ficheiros:
+  Códigos inexistentes, quantidades inválidas, stock insuficiente e falhas na
+  abertura/gravação de ficheiros.
+
+Assim:
+- O menu principal permite consultar livros, entrar no menu de compra ou sair do programa.
+- Dentro do menu de compra é possivel adicionar ou remover livros, consultar o carrinho e
+  efetuar o pagamento.
+- Ao sair do programa pelo menu principal, o stock
+  atualizado é guardado no ficheiro de livros.
+
+Optou-se por uma interface no terminal simples e direta,
+e assim priorizar a clareza do código, como reage a erros ou inputs inválidos
+e garantir controlo total sobre o funcionamento do programa.
+
+## Funcionalidades extra
+
+- Remoção de livros do carrinho antes de fazer o pagamento.
+- Combinação de vários filtros na pesquisa de livros (género, autor, título e preço).
+- Pesquisa por título e autor sem necessidade de escrever o nome completo.
 
 
-É necessário ter o Python 3 instalado. Ter em conta que todos os ficheiros deste programa incluindo os ficheiros livros.txt e promocoes.txt devem estar na mesma pasta.
+## Casos de teste
 
+- Teste de Consultar livros:
+  Escolher consultar livros e deixar todos os filtros em branco.
+  -> Espera-se que apareçam todos os livros do catálogo.
 
-Executar o programa
+- Teste de Filtrar livros:
+  Pesquisar por género Romance ou pelo autor José Saramago.
+  -> Espera-se que apareçam apenas os livros correspondentes ao critério indicado.
 
+- Teste de Compra e Aplicação de descontos:
+  Adicionar 2 exemplares de L001 e 1 exemplar de L013, consultar o carrinho e pagar.
+  -> Espera-se total sem desconto de 64,70 €, desconto de 2,98 € e total a pagar de 61,72 €, com a fatura organizada por género.
 
-Abrir o terminal na pasta do projeto e executar: python prog.py; 
-Este programa utiliza o ficheiro livros.txt, mas tambem é possivel usar outro ficheiro de livros txt que tenha o mesmo formato. 
-O menu principal permite consultar os livros, comprar o livro e sair do programa. 
-Ao escolher a opçao Comprar, é apresentado um outro menu que adiciona ou remove livros, faz a consulta do carrinho e efetua o pagamento. 
-Ao sair deste menu, o stock é guardado no ficheiro de livros utilizado. 
+- Teste da Validação dos dados:
+  Inserir um código que não existe, quantidade zero, negativa ou não numérica, ou superior ao stock disponível.
+  -> Espera-se uma mensagem de erro adequada e o carrinho sem alterações.
 
+- Teste de Remoção de livros do carrinho:
+  Adicionar 2 exemplares de um livro e remover 1; depois remover o que falta.
+  -> Ao remover 1 fica apenas 1 exemplar no carrinho, e ao remover o último o livro sai do carrinho.
 
-Funcionalidades base
+- Teste da Atualização e Gravação do stock:
+  Depois da compra e pagamento, confirmar que o carrinho ficou vazio, sair normalmente pelo menu principal e voltar a abrir o programa.
+  -> Espera-se o stock atualizado e gravado (com os valores iniciais, L001 passa de 8 para 6 e L013 passa de 3 para 2).
 
-
-
-Leitura de dados, Consulta dos livros, adiçao ao carrinho, consulta do carrinho, promoções, pagamento e faturação,
-gravação de stock, interface e robustez implementada e apresenta os menus no terminal e trata de vários erros, como códigos inexistentes, 
-quantidades invalidas, stock insuficiente e erros de abertura de ficheiros. 
-O preço de pesquisa inválido apresenta uma mensagem de erro e é tratado como um filtro nao preenchido. 
-
-
-Funcionalidades extra
-
-
-Remoção de livros do carrinho antes de fazer o pagamento;
-Várias combinaçoes de pesquisa de livros; 
-Pesquisa por título e autor sem ser preciso pesquisar o nome completo;
-Apresentaçao do total sem desconto, e do valor a pagar com desconto no carrinho.
-
-
-Casos de teste
-
-
-- Teste de Consultar livros
-Consultar todos os livros, nao preenchendo nada -> espera-se que o resultado seja apresentaçao de todos os livros do catálogo
-
-- Teste de Filtrar livros
-Pesquisa por género Romance ou pelo autor José Saramago -> espera-se que o resultado seja apresentaçao apenas dos livros de acordo com a opção escolhida
-
-- Teste de Compra e Aplicaçao de descontos
-Adiciona 2 exemplares do livro L001 e 1 exemplar do livro L013, consulta o carrinho e paga;
-Espera-se que o resultado seja:
-    Total sem desconto: 64,70 €
-    Desconto: 2,98 €
-    Total a pagar: 61,72 €
-A fatura tem de apresentar os livros por género. 
-
-- Teste da Validaçao dos dados
-Introduza um código que nao existe, uma quantidade zero, negativa ou que nao seja numérica, ou uma quantidade superior à do stock disponível:
-    Espera-se que o resultado apresente uma mensagem de erro correspondente, sem adicionar o livro ao carrinho
-
-- Teste de Remoçao de livros do carrinho 
-Adicione 2 exemplares de um livro e remova 1 deles:
-    Espera-se que no resultado permaneça apenas 1 exemplaar no carrinho, remove o último e deve retirar o livro do carrinho.
-
-- Teste da Atualizaçao e Gravaçao do stock 
-Depois de fazer o teste "Compra e Aplicaçao de descontos", consulte o carrinho, saia normalmente e volte a executar o programa:
-    Espera-se que o resultado seja carrinho vazio após o pagamento e stock guardado. Com o stock original, L001 passa de 8 para 6 e L013 passa de 3 para 2.
-
-- Teste do Ficheiro Inexistente
-Executar o programa como python3 prog.py com um ficheiro autores.txt:
-    Espera-se que o resultado seja uma mensagem de erro e o programa não avança e termina.
+- Teste do Ficheiro Inexistente:
+  Correr python3 prog.py autores.txt quando o ficheiro não existe.
+  -> Espera-se que mostre mensagem de erro e termine logo sem avançar.
