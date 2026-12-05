@@ -1,41 +1,31 @@
-# README - Informações sobre o trabalho
-
-Este ficheiro tem a identificação do grupo e instruções e informações
-necessárias para os utilizadores testarem e avaliarem o trabalho.
-
-GRUPO: P14H  (Preenche aqui o nome do grupo (tipo P17X))
+GRUPO: P14H  
 
 
-## Informações Gerais (NÃO ALTERAR)
+Informações Gerais 
 
 O código tem de ser fornecido em ficheiros Python, em codificação UTF-8,
 e tem de ser executável num ambiente Unix standard (Linux, WSL ou MacOS).
 
 
-## Instalação
+Instalação
 
-(Coloque aqui instruções que sejam necessárias para se poder correr o programa
-sem problemas.  Por exemplo, para instalar módulos opcionais requeridos.)
 
 É necessário ter o Python 3 instalado. Ter em conta que todos os ficheiros deste programa incluindo os ficheiros livros.txt e promocoes.txt devem estar na mesma pasta.
 
 
-## Executar o programa
+Executar o programa
 
-(Coloque aqui instruções para executar o programa, exemplos de linhas de
-comando, descrição dos argumentos, etc.)
 
-Abrir o terminal na pasta do projeto e executar: python3 prog.py; 
+Abrir o terminal na pasta do projeto e executar: python prog.py; 
 Este programa utiliza o ficheiro livros.txt, mas tambem é possivel usar outro ficheiro de livros txt que tenha o mesmo formato. 
 O menu principal permite consultar os livros, comprar o livro e sair do programa. 
 Ao escolher a opçao Comprar, é apresentado um outro menu que adiciona ou remove livros, faz a consulta do carrinho e efetua o pagamento. 
 Ao sair deste menu, o stock é guardado no ficheiro de livros utilizado. 
 
 
-## Funcionalidades base
+Funcionalidades base
 
-(Para cada funcionalidade pedida no enunciado, indique se foi implementada
-completa ou parcialmente, e pode acrescentar outras informações relevantes.)
+
 
 Leitura de dados, Consulta dos livros, adiçao ao carrinho, consulta do carrinho, promoções, pagamento e faturação,
 gravação de stock, interface e robustez implementada e apresenta os menus no terminal e trata de vários erros, como códigos inexistentes, 
@@ -43,11 +33,8 @@ quantidades invalidas, stock insuficiente e erros de abertura de ficheiros.
 O preço de pesquisa inválido apresenta uma mensagem de erro e é tratado como um filtro nao preenchido. 
 
 
+Funcionalidades extra
 
-## Funcionalidades extra
-
-(Descreva aqui quaisquer funcionalidades ou aspetos extra que tenha
-acrescentado no seu trabalho.)
 
 Remoção de livros do carrinho antes de fazer o pagamento;
 Várias combinaçoes de pesquisa de livros; 
@@ -55,10 +42,8 @@ Pesquisa por título e autor sem ser preciso pesquisar o nome completo;
 Apresentaçao do total sem desconto, e do valor a pagar com desconto no carrinho.
 
 
-## Casos de teste
+Casos de teste
 
-(Coloque aqui sugestões de casos de teste, que entenda serem relevantes para
-demonstrar a correção e robustez e funcionalidades do seu programa.)
 
 - Teste de Consultar livros
 Consultar todos os livros, nao preenchendo nada -> espera-se que o resultado seja apresentaçao de todos os livros do catálogo
