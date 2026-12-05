@@ -52,7 +52,7 @@ def carregar_promocoes(file_promo):
                 if 0 <= descnt <= 100:
                     tabela_descontos[g] = descnt
             except ValueError:
-                continue
+                pass
         i += 1
     return tabela_descontos
 
