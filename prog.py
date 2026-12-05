@@ -20,7 +20,7 @@ def main():
 
     erroguardar = guardar(ficheiro, lista_de_livros) # (guardar) -> vai buscar a funcao que guarda o ficheiro
     if erroguardar is not None:
-        print(erroguardar) # se nao conseguir guardar mostra o erro
+        print(erroguardar)
     else:
         print("Stock atualizado.")
 
