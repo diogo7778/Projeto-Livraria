@@ -1,7 +1,7 @@
 from logica import filtrar
 from carrinho import adicionar as add_carrinho, remover as rem_carrinho, total
 # distinguir os nomes das funções do menu.py e carrinho.py, para não dar conflito
-from fatura import fatura, finalizar
+from fatura import fatura, finalizar, guardar_fatura
 
 
 def ler_preco(pergunta):
@@ -94,16 +94,28 @@ def pagar(livros, carrinho, promo):
         print("Sem itens no carrinho")
         return None
 
-    print(fatura(livros, carrinho, promo))
+    texto = fatura(livros, carrinho, promo)
+    print(texto)
+
+    resposta = input("Deseja guardar a fatura? (s/n): ")
+
+    if resposta.lower() == "s":
+        nome = input("Ficheiro de destino: ") # o .txt é adicionado na fatura.py automaticamente
+        guardar = guardar_fatura(nome, texto)
+        if guardar is True:
+            print("Fatura guardada com sucesso.")
+        else:
+            print(guardar) # caso não retorne true, da print do erro
+            
     finalizar(livros, carrinho)
 
-    return True # indica que a compra foi concluída
+    return True
 
 
 def menu_comprar(livros, carrinho, promo):
     while True:
         print("\n" + "=" * 40)
-        print("           MENU DE COMPRAS")
+        print(f"{'MENU DE COMPRAS':^40}")
         print("=" * 40)
 
         print("1 - Adicionar")
@@ -132,7 +144,7 @@ def menu_comprar(livros, carrinho, promo):
 def menu(livros, carrinho, promo):
     while True:
         print("\n" + "=" * 40)
-        print("          LIVRARIA DE FP")
+        print(f"{'LIVRARIA DE FP':^40}")
         print("=" * 40)
 
         print("1 - Consultar livros")

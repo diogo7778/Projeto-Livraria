@@ -56,6 +56,7 @@ e garantir controlo total sobre o funcionamento do programa.
 - Remoção de livros do carrinho antes de fazer o pagamento.
 - Combinação de vários filtros na pesquisa de livros (género, autor, título e preço).
 - Pesquisa por título e autor sem necessidade de escrever o nome completo.
+- Possibilidade de guardar a fatura num ficheiro de texto, com a data e a hora no nome.
 
 
 ## Casos de teste

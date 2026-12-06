@@ -1,5 +1,5 @@
 from carrinho import preco_desconto, total
-
+import datetime
 
 def fatura(livros, carrinho, promo):
     texto = "Livraria de FP \nFatura\n"
@@ -53,6 +53,14 @@ def fatura(livros, carrinho, promo):
     texto += "-" * 100 + "\n\nObrigado por nos escolher, volte sempre!\n"
     return texto
 
+def guardar_fatura(nome, texto):
+    try:
+        with open(nome + f" ({datetime.datetime.now().strftime('%d-%m-%Y_%H-%M-%S')}).txt", "w", encoding="utf-8") as f:
+            f.write(texto)
+        return True
+
+    except OSError: 
+        return "Erro ao guardar a fatura"
 
 def finalizar(livros, carrinho):
     for item in carrinho:
